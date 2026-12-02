@@ -11,8 +11,8 @@
     "test:watch": "mocha -r ts-node/register --recursive --reporter nyan test --extension ts --watch",
     "test:coverage": "nyc --reporter=lcov --reporter=text-summary npm test",
     "build": "tsc",
-    "prepublishOnly": "[ ! -d node_modules ] && npm install; tsc",
-    "postpublish": "rm -rf lib"
+    "prepack": "[ ! -d node_modules ] && npm install; tsc",
+    "postpack": "rm -rf lib"
   },
   "repository": {
     "type": "git",
